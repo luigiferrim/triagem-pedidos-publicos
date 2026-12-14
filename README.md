@@ -7,7 +7,7 @@ Dá para encaminhar pedidos de cidadãos ao órgão certo de forma automática e
 Para um diretor: [DECISAO.md](DECISAO.md) (uma página). Para quem não é da área técnica: [COMO_FUNCIONA.md](COMO_FUNCIONA.md). Perguntas de avaliador: [PERGUNTAS.md](PERGUNTAS.md). Gráficos: [relatório](https://mesa-triagem.vercel.app/relatorio.html). Diário do trabalho: [PROGRESSO.md](PROGRESSO.md).
 
 > **Aviso (Marco 11, 14/12/2026): a manchete foi recontada.**
-> Rodei uma banca contra o próprio projeto. Ela mostrou que a manchete abaixo ("16 erros por 1.000, contra 68 reencaminhados hoje") compara populações diferentes. Nos mesmos 1.200 pedidos de março a outubro de 2026:
+> Rodei uma banca contra o próprio projeto. Ela mostrou que a manchete antiga ("16 erros por 1.000, contra 68 reencaminhados hoje") comparava populações diferentes. Nos mesmos 1.200 pedidos de março a outubro de 2026:
 > - **o cidadão:** 44 de cada 1.000 pedidos foram reencaminhados (53 pedidos), porque ele escolheu o órgão errado;
 > - **a mesa:** encaminha 855 de cada 1.000 sozinha e erra em 16. Os outros 145 vão a um servidor, e o erro dele não foi medido. São três cenários, não uma faixa: o total fica em **16** se o servidor acertar todos, em **30** se ele mantiver o órgão que o cidadão escolheu, e em **53** se ele seguir sempre a IA. A mesa empata com o cidadão se o servidor errar 34 dos 174 pedidos que recebe;
 > - **a IA sozinha, sem a regra de abstenção,** errou 53 de cada 1.000 (64 pedidos). Na amostra é mais que o cidadão, mas a diferença cabe no acaso (p = 0,34). O que dá para afirmar: sozinha, a IA não ganha do cidadão. O valor está na abstenção.
@@ -17,11 +17,14 @@ Para um diretor: [DECISAO.md](DECISAO.md) (uma página). Para quem não é da á
 > - **Setembro e outubro têm menos reencaminhados na base**, e não sei a causa. Outubro também tem menos pedidos, porque a base só traz os concluídos. Só com março a agosto: 51 do cidadão; 18 ou 32 da mesa.
 > - **A regra tem um ramo fraco.** Fora do dev, o ramo "confiança média" errou 9,1%, contra 0,76% do ramo "confiança alta". Em São Paulo foi o contrário: os 8 erros vieram com confiança alta.
 >
-> Números e método: [`results/marco11_manchete.json`](results/marco11_manchete.json) (`python -m triagem.marco11`, sem chamada à API). A manchete antiga e o restante deste README ficam como histórico, até serem reescritos.
+> Números e método: [`results/marco11_manchete.json`](results/marco11_manchete.json) (`python -m triagem.marco11`, sem chamada à API). A manchete oficial é o cenário em que o incerto fica com o órgão que o cidadão escolheu, sem ninguém no circuito: **de 44 para 30 por 1.000, 32% a menos**. O resumo, o §1 e o §5 já usam essa conta; a manchete antiga ("16 contra 68") fica só como histórico.
 
 **Resumo:**
 - A recomendação é o Claude Sonnet encaminhando sozinho os pedidos claros e passando os incertos para uma pessoa.
-- **De março a outubro de 2026** (1.200 pedidos novos, regra congelada antes; §4c), a mesa encaminhou **85,5% sem pessoa** e errou **1,85%** na parte automática (pode variar de 1,2% a 2,9%): cerca de **16 erros por 1.000 pedidos, contra 68 reencaminhados hoje**.
+- **De março a outubro de 2026** (1.200 pedidos novos, regra congelada antes; §4c), a mesa encaminhou **85,5% sem pessoa** e errou **1,85%** na parte automática (pode variar de 1,2% a 2,9%). Nos mesmos pedidos (§5):
+  - o cidadão escolheu o órgão errado em **44 de cada 1.000**; a IA sozinha, sem a regra de abstenção, errou em 53;
+  - **a mesa sem ninguém no circuito errou em 30, 32% a menos que o cidadão.** Nesse caso, o pedido incerto segue para o órgão que o cidadão escolheu;
+  - com um servidor revisando os incertos, o total fica de 16 a 53, conforme o erro dele, que não foi medido.
   - Sem um lote de 158 pedidos quase iguais de um só solicitante, que a IA mandou a um órgão defensável, o erro fica em 1,37%.
 - **A meta de 1% não foi atingida, e recalibrar não resolveu.** Uma regra recalibrada com janeiro e fevereiro errou 1,78%. O honesto é prometer um erro entre 1% e 2%, que oscila de mês a mês.
 - **Histórico:** em janeiro e fevereiro de 2026 somados (1.000 pedidos), foram 86,1% sem pessoa e 1,28% de erro (janeiro 0,69%, fevereiro 1,87%).
@@ -43,7 +46,7 @@ O reencaminhado leva **4 dias a mais**: a mediana do prazo foi de 17 dias, contr
 
 Fonte: base pública do Fala.BR (CGU). Os números saem de `make dor` (`results/dor.json`).
 
-**Régua usada na decisão (§5).** O sistema só escolhe entre os 10 órgãos estudados. Por isso, a comparação com hoje usa os reencaminhados desses 10 órgãos: 6,84%, ou 68 por 1.000. Os 8,52% acima valem para todos os órgãos federais e incluem os "sem competência".
+**Régua usada na decisão (§5).** O sistema só escolhe entre os 10 órgãos estudados. Nesses 10 órgãos, 6,84% dos pedidos de 2025 foram reencaminhados: 68 por 1.000. Essa é a dor de 2025, não a régua da mesa. A comparação com a mesa usa os mesmos 1.200 pedidos de março a outubro de 2026, em que o cidadão errou o órgão em 44 de cada 1.000 (Marco 11). Os 8,52% acima valem para todos os órgãos federais e incluem os "sem competência".
 
 **Numa prefeitura, a dor é quase o dobro.** Na Prefeitura de São Paulo, **12,3% dos pedidos de 2024 aos 10 órgãos com mais pedidos tiveram o encaminhamento a outro órgão deferido**: cerca de 123 por 1.000, contra 68 por 1.000 no federal.
 - **A taxa é estável:** 13,0% em 2021, 12,2% em 2022, 13,5% em 2023 e 12,3% em 2024. Na prefeitura toda, foi de 14,1% a 15,2%.
@@ -241,7 +244,7 @@ Mesmo sem o lote, as duas regras ficaram acima de 1% no ponto. O intervalo inclu
 
 | | Federal, teste de 2025 | Federal, mar–out/2026 | **São Paulo, teste de 2025** |
 |---|---|---|---|
-| Hoje: pedidos que trocam de órgão, por 1.000 | 68 (reencaminhados) | 68 | **123** (encaminhamento deferido, 2024) |
+| Hoje: pedidos que trocam de órgão, por 1.000 | 68 (reencaminhados) | 44 (nos mesmos pedidos, Marco 11) | **123** (encaminhamento deferido, 2024) |
 | Acerto do Sonnet, sem abstenção | 95,2% | 94,7% | 88,6% [85,5–91,1] |
 | Acerto do modelo estatístico | 89,4% | — | 77,6% [73,7–81,0] |
 | **Regra principal de SP** (escolhida no dev de SP): sem pessoa | — | — | **67,7%** |
@@ -290,22 +293,25 @@ O teste federal de 2025 é o equivalente direto do teste de SP: pedidos separado
 
 A regra foi congelada no Marco 4 e medida, sem nenhum ajuste, em pedidos novos de 2026:
 
-| Por 1.000 pedidos dos 10 órgãos | Hoje (o cidadão escolhe) | **Com a recomendação, mar–out/2026** | Histórico: jan+fev/2026 |
+| Por 1.000 pedidos dos 10 órgãos | Hoje: o cidadão, nos mesmos pedidos | **Com a recomendação, mar–out/2026** | Histórico: jan+fev/2026 |
 |---|---|---|---|
 | Encaminhados sem pessoa | 0 | **855** | 861 |
 | Triados por uma pessoa (erro não medido) | — | **145** | 139 |
-| Erros de destino na parte automática | 68 reencaminhados | **16 (faixa de 10 a 25)** | 11 (faixa de 6 a 20) |
+| **Destino errado, sem ninguém no circuito** (o incerto fica com a escolha do cidadão) | **44** | **30 (32% a menos)** | — |
+| Destino errado, com um servidor revisando o incerto | 44 | de 16 a 53, conforme o erro dele (não medido) | — |
+| Destino errado, IA sozinha, sem a regra | 44 | 53 | — |
+| Erros de destino só na parte automática | — | 16 (faixa de 10 a 25) | 11 (faixa de 6 a 20) |
 | Erro entre os encaminhados sem pessoa | — | **1,85% (pode variar de 1,2% a 2,9%)** | 1,28% (0,7% a 2,3%) |
 | Erro sem o lote do INSS | — | 1,37% (0,8% a 2,3%) | — |
-| Dias de atraso somados | 274 | 63 + erros da triagem humana | 44 + erros da triagem humana |
 | Custo de API | 0 | US$ 2,83 | US$ 2,54 |
 
-Contagem direta nas amostras, sem reponderação: 150 pedidos por mês de março a outubro e 500 por mês em janeiro e fevereiro (`results/manchete.json`, `python -m triagem.manchete`).
+Contagem direta nas amostras, sem reponderação: 150 pedidos por mês de março a outubro e 500 por mês em janeiro e fevereiro. As linhas de destino errado no total vêm de `results/marco11_manchete.json` (`python -m triagem.marco11`); as demais, de `results/manchete.json` (`python -m triagem.manchete`).
 
 **Como ler a tabela**
-- **"Hoje"** é a régua do §1: os reencaminhados dos 10 órgãos.
-- **Os ~16 erros por 1.000** são só da parte automática, que cobre 85,5% dos pedidos. O erro dos 14,5% que vão para uma pessoa não foi medido.
-- **As contas** usam 4 dias de atraso por reencaminhamento.
+- **"Hoje"** é o cidadão nos mesmos 1.200 pedidos: 44 de cada 1.000 foram reencaminhados porque ele escolheu o órgão errado. Os 68 por 1.000 do §1 são a dor de 2025 inteiro e não entram nesta comparação.
+- **A manchete é a linha "sem ninguém no circuito": de 44 para 30.** A IA encaminha 855 sozinha e erra 16; os 145 incertos seguem para o órgão que o cidadão escolheu.
+- **Com um servidor revisando os incertos,** o total depende do erro dele, que não foi medido: 16 se ele acertar todos, 53 se ele seguir sempre a IA.
+- **Sozinha, sem a regra de abstenção, a IA erraria 53:** mais que o cidadão. O valor está em saber parar.
 - **A meta de 1% não foi atingida** nem no acumulado de jan+fev (1,28%) nem no de mar–out (1,85%).
 
 **Por que esse ponto**

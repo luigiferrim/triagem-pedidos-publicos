@@ -146,6 +146,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .limiar-curva svg { width: 100%; height: auto; display: block; }
 .limiar-curva text { font: 400 12px var(--mono); fill: var(--ink-3); }
 .limiar-curva .cursor { fill: var(--azul); }
+.fevereiro + .fevereiro { margin-top: 0; border-top: 0; }
 .fevereiro { font-size: 16px; margin: 24px 0 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: 80ch; }
 .marcas .tracos span b { position: absolute; top: 12px; left: 0; transform: translateX(-50%); font: 500 12px/1 var(--mono); color: var(--azul); }
 .marcas .ir { margin-top: 24px; }

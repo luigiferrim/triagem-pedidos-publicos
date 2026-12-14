@@ -21,13 +21,17 @@ Quatro formas de escolher o órgão a partir do texto do pedido: regras com pala
 
 Medido em 1.200 pedidos novos de março a outubro de 2026, com a regra congelada:
 
-| Por 1.000 pedidos dos 10 órgãos | Hoje | **Com a IA, mar–out/2026** | Histórico: jan+fev/2026 |
+| Por 1.000 pedidos dos 10 órgãos | Hoje: o cidadão, nos mesmos pedidos | **Com a IA, mar–out/2026** | Histórico: jan+fev/2026 |
 |---|---|---|---|
 | Encaminhados sem pessoa | 0 | **855** | 861 |
 | Para uma pessoa | — | **145** | 139 |
-| Destino errado na parte automática | 68 reencaminhados | **cerca de 16 (entre 10 e 25)** + erros da triagem humana | 11 |
+| **Destino errado, sem ninguém no circuito** | **44** | **30 (32% a menos)** | — |
+| Destino errado, com um servidor revisando o incerto | 44 | de 16 a 53, conforme o erro dele (não medido) | — |
+| Destino errado, IA sozinha, sem a regra | 44 | 53 | — |
 | Erro entre os encaminhados sem pessoa | — | **1,85%** (1,2% a 2,9%) | 1,28% |
 | Custo de API | 0 | US$ 2,83 | US$ 2,54 |
+
+- **A manchete: de 44 para 30 erros por 1.000, sem ninguém no circuito.** A IA encaminha 855 sozinha; os 145 incertos seguem para o órgão que o cidadão escolheu. Com um servidor revisando os incertos, o total depende do erro dele, que não foi medido. Sozinha, sem a regra, a IA erraria mais que o cidadão: o valor está em saber parar. Os 68 por 1.000 de 2025 são a dor daquele ano e não entram nesta comparação.
 
 - **A meta de 1% não foi atingida, e recalibrar não resolveu.** A regra recalibrada com janeiro e fevereiro errou 1,78%. A promessa honesta é um erro entre 1% e 2%, que oscila de mês a mês: de 0,8% a 4,0% num mês.
 - **Um único solicitante pesou.** Um lote de 158 pedidos quase iguais fez 5 dos 19 erros, numa resposta defensável. Sem ele, o erro fica em 1,37%, e nenhum alerta dispara.
@@ -63,4 +67,4 @@ Medido em 1.200 pedidos novos de março a outubro de 2026, com a regra congelada
 
 **Custo da IA no piloto:** cerca de US$ 2,6 a 2,8 por 1.000 pedidos.
 
-*Números: `results/manchete.json`, `results/marco9_comparacao.json` e os demais `results/*.json`. Detalhes: README.md. Para não técnicos: COMO_FUNCIONA.md.*
+*Números: `results/marco11_manchete.json`, `results/manchete.json`, `results/marco9_comparacao.json` e os demais `results/*.json`. Detalhes: README.md. Para não técnicos: COMO_FUNCIONA.md.*

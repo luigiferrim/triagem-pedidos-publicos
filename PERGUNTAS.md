@@ -16,15 +16,21 @@ O Claude Sonnet encaminha sozinho quando declara confiança alta, ou média com 
 **4. Quanto isso automatiza e quanto erra?**
 De março a outubro de 2026, em 1.200 pedidos novos e com a regra congelada antes:
 - 85,5% dos pedidos saíram sem pessoa;
-- a parte automática errou 1,85% (IC 95% 1,2–2,9%), cerca de 16 erros por 1.000, contra 68 reencaminhados hoje.
+- a parte automática errou 1,85% (IC 95% 1,2–2,9%).
 
-Fonte: `manchete.json`, README §4c.
+Nos mesmos pedidos, por 1.000:
+- o cidadão escolheu o órgão errado em 44;
+- a IA sozinha, sem a regra de segurança, errou em 53;
+- a mesa sem ninguém no circuito errou em 30, 32% a menos. O pedido incerto segue para o órgão que o cidadão escolheu;
+- com um servidor revisando os incertos, fica de 16 a 53, conforme o erro dele, que não foi medido.
+
+Os 68 por 1.000 reencaminhados de 2025 são a dor daquele ano e não entram nesta comparação. Fonte: `manchete.json`, `marco11_manchete.json`, README §4c e §5.
 
 **5. A meta de 1% de erro foi atingida?**
 Não. Janeiro de 2026 ficou em 0,69%, fevereiro em 1,87% e março a outubro em 1,85%. A regra recalibrada com janeiro e fevereiro errou 1,78%. O honesto é prometer um erro entre 1% e 2%. Fonte: `manchete.json`, `marco8_resultado.json`.
 
 **6. Por que não deixar a IA decidir tudo?**
-Sem a regra de segurança, o Sonnet acertou 94,7% de março a outubro: cerca de 53 erros por 1.000. Com a regra, ficam cerca de 16 na parte automática, e 145 pedidos vão para uma pessoa. Nos pedidos que sobram para uma pessoa, a máquina acerta bem menos, e é aí que o servidor faz falta. Fonte: `marco8_resultado.json`, `manchete.json`.
+Sem a regra de segurança, o Sonnet acertou 94,7% de março a outubro: cerca de 53 erros por 1.000. É mais que os 44 do cidadão nos mesmos pedidos. Com a regra, ficam cerca de 16 na parte automática, e 145 pedidos vão para uma pessoa; se ninguém revisar esses 145, o total fica em 30. Nos pedidos que sobram para uma pessoa, a máquina acerta bem menos, e é aí que o servidor faz falta. Fonte: `marco8_resultado.json`, `manchete.json`.
 
 **7. Por que o Sonnet, e não o modelo clássico ou o Haiku?**
 No teste de 2025, os acertos foram:
@@ -117,7 +123,7 @@ Numa prefeitura que não pode mandar o texto do cidadão para fora, por lei, con
 Com pouca história, ele deixa quase tudo para o servidor. Fonte: `holdout_2026_resultado.json`, `marco9_teste.json`.
 
 **21. Quem fica com os pedidos que a máquina não decide, e quanto erra essa pessoa?**
-Cerca de 145 de cada 1.000 vão para um servidor. O erro dele não foi medido: a revisão manual de 50 casos foi feita por um leigo e não mede um servidor. Medir esse erro é uma das quatro medidas do piloto em sombra. Fonte: `manchete.json`, README §8.
+Cerca de 145 de cada 1.000 vão para um servidor. Com ele no circuito, a mesa fica de 16 a 53 erros por 1.000, conforme o erro dele, e esse erro não foi medido: a revisão manual de 50 casos foi feita por um leigo e não mede um servidor. Medir esse erro é uma das quatro medidas do piloto em sombra. Fonte: `manchete.json`, `marco11_manchete.json`, README §8.
 
 **22. O que é o piloto em sombra, e o que decide se a mesa pode encaminhar sozinha?**
 Durante um mês, ou mais se o volume for pequeno, a IA sugere e o servidor decide, sem mudar o fluxo. Ao fim, comparam-se:

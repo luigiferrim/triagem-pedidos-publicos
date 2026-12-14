@@ -58,13 +58,16 @@ Esse segundo modelo funciona como uma segunda opinião nos casos médios. Com ce
 
 ## Quanto isso ajuda
 
-Medido em 1.200 pedidos novos, de março a outubro de 2026, com a regra congelada antes:
+Medido em 1.200 pedidos novos, de março a outubro de 2026, com a regra congelada antes. "Hoje" é o que o cidadão escolheu nesses mesmos pedidos:
 
 | Por 1.000 pedidos | Hoje | Com a mesa |
 |---|---|---|
-| Vão ao órgão errado | 68 (reencaminhados) | cerca de 16 na parte automática, mais os erros da triagem humana, que não foram medidos |
+| Vão ao órgão errado, sem ninguém revisando | 44 | 30 (32% a menos): os pedidos incertos seguem para o órgão que o cidadão escolheu |
+| Vão ao órgão errado, com um servidor revisando os incertos | 44 | de 16 a 53, conforme o erro do servidor, que não foi medido |
 | Precisam de uma pessoa para decidir | todos passam pela escolha do cidadão | cerca de 145 |
 | Custo da IA | — | cerca de US$ 2,83 (menos de 1 centavo por pedido) |
+
+**Sem a regra de segurança, a IA erraria mais que o cidadão:** 53 de cada 1.000. O ganho vem de ela saber parar e passar o incerto adiante.
 
 **O que não foi atingido.** A meta era errar no máximo 1% dos pedidos encaminhados sozinhos. O erro ficou entre 1,4% e 1,9%, dependendo de como se conta um lote de pedidos repetidos. Ajustar a regra com mais dados não resolveu.
 

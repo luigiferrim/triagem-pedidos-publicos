@@ -228,7 +228,7 @@ function selecionar(id, abrir, animar = true) {
       <div><dt>2ª opinião (modelo estatístico)</dt><dd>${e.ml === e.sonnet ? `concorda (${e.ml}), segurança ${seguranca(e.p_ml, estado.holdout.limiares["1%"])}` : `sugere ${e.ml}`}</dd></div>
       <div class="decisao ${e.status === "encaminhado automaticamente" ? "auto" : "pessoa"}"><dt>Decisão</dt><dd>${e.status === "encaminhado automaticamente" ? "encaminhar sem pessoa" : "passar para um servidor"}</dd></div>
       ${e.rotulo ? `<div><dt>Quem respondeu (gabarito)</dt><dd>${e.rotulo}</dd></div>` : ""}
-      ${e.reencaminhado ? `<div><dt>Histórico</dt><dd>foi reencaminhado</dd></div>` : ""}
+      ${typeof e.reencaminhado === "boolean" ? `<div><dt>Histórico</dt><dd>${e.reencaminhado ? "o cidadão mandou a outro órgão; foi reencaminhado" : "o cidadão já tinha acertado"}</dd></div>` : ""}
     </dl>
     ${e.justificativa ? `<details class="justificativa"><summary>ver justificativa da IA</summary><p>${esc(e.justificativa)}</p></details>` : ""}
     <div class="acoes">
@@ -319,6 +319,21 @@ async function aoVivo() {
   });
 }
 
+// ---------- link direto: #pedido=<id> ----------
+const PEDIDO_PADRAO = "10187677";
+function abrirDaUrl() {
+  const m = location.hash.match(/^#pedido=([\w-]+)$/), id = m && m[1];
+  if (!id || !estado.exemplos.some(e => e.id === id)) return false;
+  if (document.getElementById("vista-mesa").hidden) document.getElementById("aba-mesa").click();
+  if (!visiveis().some(e => e.id === id)) {
+    estado.filtroStatus = "todos"; estado.filtroOrgao = "todos"; document.getElementById("filtro-orgao").value = "todos";
+    filtros(); fila();
+  }
+  selecionar(id, true, false);
+  document.querySelector(`.item[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
+  return true;
+}
+
 // ---------- início ----------
 async function iniciar() {
   document.getElementById("tema").addEventListener("click", () => {
@@ -335,7 +350,9 @@ async function iniciar() {
   // Logo abaixo, um incerto em que a IA e o modelo estatístico discordam e a IA teria errado (o mais curto): o roteiro da demo.
   const incerto = ex.exemplos.filter(e => e.status === "aguardando servidor" && e.ml !== e.sonnet && e.rotulo && e.sonnet !== e.rotulo)
     .sort((a, b) => a.texto.length - b.texto.length)[0];
-  const primeiros = [tipico, incerto].filter(Boolean);
+  // A Mesa abre no pedido do INSS em que o cidadão errou o órgão e a IA acertou sozinha.
+  const padrao = ex.exemplos.find(e => e.id === PEDIDO_PADRAO) || tipico;
+  const primeiros = [padrao, incerto].filter(Boolean);
   estado.exemplos = [...primeiros, ...ex.exemplos.filter(e => !primeiros.includes(e))];
   const numeros = { pct_errado: pct(h.dor.pct_errado / 100), atraso: `${h.dor.atraso_dias} dias`, erro_1pct: pct(h.resultado_1pct.erro, 2),
                     n_pedidos: String(h.pedidos.length), periodo: h.periodo_texto,
@@ -345,7 +362,7 @@ async function iniciar() {
                     por_mil_erros: `~${Math.round(h.manchete.acumulado.por_1000.erros)}`,
                     por_mil_pessoa: `~${h.manchete.acumulado.por_1000.para_pessoa}`,
                     faixa_erro: `~${pct(h.manchete.faixa_do_erro[0])} a ~${pct(h.manchete.faixa_do_erro[1])}`,
-                    erro_acum: pct(h.manchete.acumulado.erro, 2),
+                    erro_acum: pct(h.manchete.acumulado.erro, 2), cob_acum: pct(h.manchete.acumulado.cobertura),
                     erro_fev: h.fevereiro_1pct ? pct(h.fevereiro_1pct.erro, 2) : "" };
   const sp = h.prefeitura_sp;   // Marco 9 (results/marco9_comparacao.json); sem o arquivo, ficam os textos do HTML
   if (sp) Object.assign(numeros, {
@@ -355,8 +372,10 @@ async function iniciar() {
     sp_erro_sp: pct(sp.regra_sp_escolhida_no_dev.erro, 2), sp_cob_sp: pct(sp.regra_sp_escolhida_no_dev.cobertura) });
   document.querySelectorAll("[data-n]").forEach(el => { if (numeros[el.dataset.n] !== undefined) el.textContent = numeros[el.dataset.n]; });
   painel(); filtros(); fila();
-  if (window.matchMedia("(min-width: 761px)").matches && estado.exemplos.length) selecionar(estado.exemplos[0].id, false, false);
   abas();
+  // #pedido=<id> na URL abre esse pedido direto; sem ele, a Mesa abre no primeiro da fila (o pedido padrão).
+  if (!abrirDaUrl() && window.matchMedia("(min-width: 761px)").matches && estado.exemplos.length) selecionar(estado.exemplos[0].id, false, false);
+  window.addEventListener("hashchange", abrirDaUrl);
   // celular: o topo recolhe ao rolar, deixando só as abas; o detalhe abre logo abaixo delas
   const medir = () => {
     const topo = document.querySelector(".topo"), abasEl = document.querySelector(".abas");

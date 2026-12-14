@@ -39,7 +39,8 @@ def test_numeros_do_resultado_batem_com_os_json():
 
 def test_indicadores_da_mesa_batem_com_a_apresentacao():
     index = (MESA / "index.html").read_text(encoding="utf-8")
-    for chave in ("sem_pessoa_pct", "cidadao_por_1000", "mesa_min_por_1000", "mesa_max_por_1000", "custo_por_1000"):
+    # o topo da Mesa mostra a manchete oficial: de 44 para 30, sem ninguém no circuito (sem o 16)
+    for chave in ("sem_pessoa_pct", "cidadao_por_1000", "mesa_max_por_1000", "custo_por_1000"):
         achados = re.findall(rf'data-k="{chave}">([^<]+)<', index)
         assert achados == [_n(chave)], chave
 

@@ -219,14 +219,15 @@ function selecionar(id, abrir, animar = true) {
     <p class="det-orgao">${e.sonnet ?? "—"}</p>
     <p class="det-motivo">${e.motivo}</p>
     ${e.nota_rotulo ? `<p class="det-erro"><span class="status neutro">rótulo discutível</span>${esc(e.nota_rotulo)}</p>`
+      : erro && e.rotulo && e.status === "aguardando servidor" ? `<p class="det-erro"><span class="status pessoa">a regra segurou</span>A sugestão da IA estaria errada: quem respondeu foi <strong>${e.rotulo}</strong>. Por isso a mesa não encaminhou sozinha.</p>`
       : erro && e.rotulo ? `<p class="det-erro"><span class="status erro">erro real da IA</span>O órgão que de fato respondeu (gabarito) foi <strong>${e.rotulo}</strong>. Este pedido está aqui de propósito.</p>` : ""}
     <div class="texto">${html}</div>
     <dl class="campos">
       <div><dt>Órgão sugerido</dt><dd>${e.sonnet ?? "—"}</dd></div>
       <div><dt>Confiança da IA</dt><dd>${NOME_CONF[e.confianca] ?? "—"}</dd></div>
       <div><dt>2ª opinião (modelo estatístico)</dt><dd>${e.ml === e.sonnet ? `concorda (${e.ml}), segurança ${seguranca(e.p_ml, estado.holdout.limiares["1%"])}` : `sugere ${e.ml}`}</dd></div>
-      <div><dt>Decisão</dt><dd>${e.status === "encaminhado automaticamente" ? "encaminhar sem pessoa" : "passar para um servidor"}</dd></div>
-      ${e.rotulo ? `<div><dt>Órgão que de fato respondeu (gabarito)</dt><dd>${e.rotulo}</dd></div>` : ""}
+      <div class="decisao ${e.status === "encaminhado automaticamente" ? "auto" : "pessoa"}"><dt>Decisão</dt><dd>${e.status === "encaminhado automaticamente" ? "encaminhar sem pessoa" : "passar para um servidor"}</dd></div>
+      ${e.rotulo ? `<div><dt>Quem respondeu (gabarito)</dt><dd>${e.rotulo}</dd></div>` : ""}
       ${e.reencaminhado ? `<div><dt>Histórico</dt><dd>foi reencaminhado</dd></div>` : ""}
     </dl>
     ${e.justificativa ? `<details class="justificativa"><summary>ver justificativa da IA</summary><p>${esc(e.justificativa)}</p></details>` : ""}
@@ -331,7 +332,11 @@ async function iniciar() {
   const claro = e => e.status === "encaminhado automaticamente" && e.confianca === "alta" && e.ml === e.sonnet && e.p_ml >= 0.95
     && e.sonnet === e.rotulo && !e.nota_rotulo && e.texto.length >= 80;
   const tipico = ex.exemplos.filter(claro).sort((a, b) => b.p_ml - a.p_ml || a.texto.length - b.texto.length)[0];
-  estado.exemplos = tipico ? [tipico, ...ex.exemplos.filter(e => e !== tipico)] : ex.exemplos;
+  // Logo abaixo, um incerto em que a IA e o modelo estatístico discordam e a IA teria errado (o mais curto): o roteiro da demo.
+  const incerto = ex.exemplos.filter(e => e.status === "aguardando servidor" && e.ml !== e.sonnet && e.rotulo && e.sonnet !== e.rotulo)
+    .sort((a, b) => a.texto.length - b.texto.length)[0];
+  const primeiros = [tipico, incerto].filter(Boolean);
+  estado.exemplos = [...primeiros, ...ex.exemplos.filter(e => !primeiros.includes(e))];
   const numeros = { pct_errado: pct(h.dor.pct_errado / 100), atraso: `${h.dor.atraso_dias} dias`, erro_1pct: pct(h.resultado_1pct.erro, 2),
                     n_pedidos: String(h.pedidos.length), periodo: h.periodo_texto,
                     n_exemplos: String(estado.exemplos.length),

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de triagem · apresentação</title>
+<meta name="description" content="Modo apresentação da Mesa de triagem: uma ideia por tela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apresentacao.css">
+</head>
+<body>
+<!-- Os textos de pedido vêm de dados/exemplos.json (os 29 exemplos aprovados) e a curva de dados/holdout.json.
+     Nenhum texto de pedido fica neste arquivo. -->
+<header class="topo">
+  <span class="rotulo">Mesa de triagem</span>
+  <span class="rotulo" id="contador" aria-live="polite">1 / 5</span>
+</header>
+
+<main id="telas">
+  <!-- 1 -->
+  <section class="tela" data-tela="1" aria-labelledby="t1">
+    <p class="rotulo">01 · Pedido <span id="p1-id"></span> · 10 órgãos federais</p>
+    <h1 id="t1">Chega um pedido</h1>
+    <div class="pedido" id="p1-texto"></div>
+    <p class="nota"><span class="amostra-trecho">Em azul</span>: o trecho que a IA citou para decidir.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="tela" data-tela="2" aria-labelledby="t2" hidden>
+    <p class="rotulo">02 · Mesmo pedido</p>
+    <h1 id="t2">A IA sugere</h1>
+    <p class="orgao" id="p2-orgao"></p>
+    <p class="orgao-nome" id="p2-nome"></p>
+    <dl class="linhas">
+      <div><dt>Confiança da IA</dt><dd id="p2-conf"></dd></div>
+      <div><dt>2ª opinião · modelo estatístico</dt><dd id="p2-ml"></dd></div>
+      <div class="decisao"><dt>Decisão</dt><dd id="p2-decisao"></dd></div>
+    </dl>
+  </section>
+
+  <!-- 3 -->
+  <section class="tela" data-tela="3" aria-labelledby="t3" hidden>
+    <p class="rotulo">03 · Pedido <span id="p3-id"></span></p>
+    <h1 id="t3">Quando não tem certeza, para</h1>
+    <div class="pedido pedido-curto" id="p3-texto"></div>
+    <dl class="linhas">
+      <div><dt>A IA sugere</dt><dd id="p3-ia"></dd></div>
+      <div><dt>2ª opinião · modelo estatístico</dt><dd id="p3-ml"></dd></div>
+      <div class="decisao"><dt>Decisão</dt><dd id="p3-decisao"></dd></div>
+    </dl>
+    <p class="nota" id="p3-nota"></p>
+  </section>
+
+  <!-- 4 -->
+  <section class="tela" data-tela="4" aria-labelledby="t4" hidden>
+    <p class="rotulo">04 · Cada ponto é uma regra</p>
+    <h1 id="t4">Onde parar</h1>
+    <div class="numeros">
+      <div><span class="rotulo">Sem pessoa</span><span class="grande" id="p4-cob"></span><span class="sub" id="p4-cob-sub"></span></div>
+      <div><span class="rotulo">Erro na parte automática</span><span class="grande" id="p4-erro"></span><span class="sub" id="p4-erro-sub"></span></div>
+    </div>
+    <div class="trilho">
+      <input type="range" id="p4-controle" min="0" max="1" step="1" value="0" aria-label="Limiar de decisão">
+      <div class="marca-regra" id="p4-marca"><button type="button" id="p4-ir" class="rotulo">Regra escolhida</button><span></span></div>
+      <div class="pontas rotulo"><span>← mais cautela</span><span>mais automático →</span></div>
+    </div>
+    <p class="nota" id="p4-regra"></p>
+    <p class="fonte rotulo" id="p4-fonte"></p>
+  </section>
+
+  <!-- 5 · números de results/marco11_manchete.json e results/marco8_resultado.json (conferidos em tests/test_apresentacao.py) -->
+  <section class="tela" data-tela="5" aria-labelledby="t5" hidden>
+    <p class="rotulo">05 · Março a outubro de 2026 · 1.200 pedidos novos · regra congelada antes</p>
+    <h1 id="t5">O resultado</h1>
+    <div class="resultado">
+      <div>
+        <span class="rotulo">Sem pessoa</span>
+        <span class="grande" data-n="sem_pessoa_pct">85,5%</span>
+        <span class="sub"><span data-n="automaticos">1.026</span> de 1.200 pedidos seguiram sozinhos</span>
+      </div>
+      <div>
+        <span class="rotulo">Pedidos no órgão errado, por 1.000</span>
+        <span class="grande"><span class="antes" data-n="cidadao_por_1000">44</span> → <span data-n="mesa_min_por_1000">16</span>–<span data-n="mesa_max_por_1000">30</span></span>
+        <span class="sub">Hoje, 44. Com a mesa, 16 se o servidor acertar a fila; 30 se mantiver a escolha do cidadão.</span>
+      </div>
+      <div>
+        <span class="rotulo">Custo</span>
+        <span class="grande">US$ <span data-n="custo_por_1000">2,83</span></span>
+        <span class="sub">por 1.000 pedidos: menos de 1 centavo cada</span>
+      </div>
+    </div>
+    <p class="fonte rotulo">Fonte: results/marco11_manchete.json · results/marco8_resultado.json</p>
+  </section>
+</main>
+
+<footer class="base">
+  <button type="button" id="anterior" class="botao">← Anterior</button>
+  <div class="progresso" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <button type="button" id="proximo" class="botao botao-principal">Próximo →</button>
+</footer>
+<script src="apresentacao.js"></script>
+</body>
+</html>

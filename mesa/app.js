@@ -57,15 +57,8 @@ function regraEmPalavras(l, casas = 2) {
 
 // ---------- painel ----------
 function painel() {
-  const h = estado.holdout, M = h.manchete, A = M.acumulado, H = M.historico_jan_fev.acumulado, SL = M.sem_o_lote_do_inss;
-  // Manchete: março a outubro de 2026 (Marco 8, results/manchete.json, contagem direta); jan+fev fica como histórico
-  document.getElementById("kpis").innerHTML = [
-    ["Sem pessoa · mar–out", pct(A.cobertura), `jan+fev ${pct(H.cobertura)}`],
-    ["Erro na parte automática · mar–out", pct(A.erro, 2), `${variar(A.erro_ic95)} · sem o lote do INSS ${pct(SL.erro, 2)} · jan+fev ${pct(H.erro, 2)}`],
-    ["Custo por 1.000", "US$ " + br(A.custo_por_1000_usd, 2), A.custo_por_1000_usd < 10 ? "menos de 1 centavo por pedido" : ""],
-    ["Hoje, sem a máquina", pct(h.dor.pct_reencaminhados_10_orgaos / 100), "reencaminhados nestes 10 órgãos"],
-  ].map(([t, v, s]) => `<div><dt>${t}</dt><dd><span class="v">${v}</span><span class="sub">${s}</span></dd></div>`).join("");
-
+  const h = estado.holdout;
+  // Os três indicadores do topo estão no index.html (Marco 11, results/marco11_manchete.json; conferidos em tests/test_apresentacao.py).
   const pts = estado.pontos = curva(h.pedidos);
   const ctl = document.getElementById("controle");
   ctl.max = pts.length - 1;
@@ -218,7 +211,7 @@ function selecionar(id, abrir, animar = true) {
   document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
   const e = estado.exemplos.find(x => x.id === id), el = document.getElementById("detalhe");
   if (!e) { el.innerHTML = ""; return; }
-  const s = statusDe(e), [html, achou] = destacar(e.texto, e.trecho), erro = e.sonnet !== e.rotulo;
+  const s = statusDe(e), [html] = destacar(e.texto, e.trecho), erro = e.sonnet !== e.rotulo;
   const orgaos = estado.holdout.orgaos;
   el.innerHTML = `
     <button type="button" class="btn secundario voltar" id="voltar">← Voltar à fila</button>
@@ -228,7 +221,6 @@ function selecionar(id, abrir, animar = true) {
     ${e.nota_rotulo ? `<p class="det-erro"><span class="status neutro">rótulo discutível</span>${esc(e.nota_rotulo)}</p>`
       : erro && e.rotulo ? `<p class="det-erro"><span class="status erro">erro real da IA</span>O órgão que de fato respondeu (gabarito) foi <strong>${e.rotulo}</strong>. Este pedido está aqui de propósito.</p>` : ""}
     <div class="texto">${html}</div>
-    <p class="ajuda">${achou ? "Destacado: o trecho que a IA citou como motivo." : "O trecho citado pela IA não aparece literalmente no texto."} Dados pessoais aparecem como [NOME], [CPF] etc.</p>
     <dl class="campos">
       <div><dt>Órgão sugerido</dt><dd>${e.sonnet ?? "—"}</dd></div>
       <div><dt>Confiança da IA</dt><dd>${NOME_CONF[e.confianca] ?? "—"}</dd></div>
@@ -237,7 +229,7 @@ function selecionar(id, abrir, animar = true) {
       ${e.rotulo ? `<div><dt>Órgão que de fato respondeu (gabarito)</dt><dd>${e.rotulo}</dd></div>` : ""}
       ${e.reencaminhado ? `<div><dt>Histórico</dt><dd>foi reencaminhado</dd></div>` : ""}
     </dl>
-    ${e.justificativa ? `<p class="justificativa">Justificativa da IA: ${esc(e.justificativa)}</p>` : ""}
+    ${e.justificativa ? `<details class="justificativa"><summary>ver justificativa da IA</summary><p>${esc(e.justificativa)}</p></details>` : ""}
     <div class="acoes">
       <button type="button" class="btn primario" id="confirmar">Confirmar</button>
       <label class="sr" for="corrigir">Corrigir para</label>

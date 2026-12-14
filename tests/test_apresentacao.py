@@ -1,5 +1,6 @@
-"""Modo apresentação da Mesa (mesa/apresentacao.html): os números escritos à mão batem com os resultados,
-os pedidos escolhidos existem entre os exemplos aprovados e nenhum texto de pedido foi copiado para a página."""
+"""Modo apresentação da Mesa (mesa/apresentacao.html) e indicadores do topo da Mesa (mesa/index.html): os números
+escritos à mão batem com os resultados, os pedidos escolhidos existem entre os exemplos aprovados e nenhum texto de
+pedido foi copiado para a página."""
 import json
 import re
 
@@ -34,6 +35,13 @@ def test_numeros_do_resultado_batem_com_os_json():
     assert _n("custo_por_1000") == _br(M8["custo_por_1000_usd"], 2)
     # a frase da tela 4 sobre a regra escolhida, de março a outubro
     assert f"{_br(100 * acum['cobertura'], 1)}% sem pessoa e {_br(100 * acum['erro'], 2)}% de erro" in JS
+
+
+def test_indicadores_da_mesa_batem_com_a_apresentacao():
+    index = (MESA / "index.html").read_text(encoding="utf-8")
+    for chave in ("sem_pessoa_pct", "cidadao_por_1000", "mesa_min_por_1000", "mesa_max_por_1000", "custo_por_1000"):
+        achados = re.findall(rf'data-k="{chave}">([^<]+)<', index)
+        assert achados == [_n(chave)], chave
 
 
 def test_pedidos_escolhidos_sao_exemplos_aprovados_com_o_status_certo():

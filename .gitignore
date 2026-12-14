@@ -21,3 +21,6 @@ cache/
 
 # Passagem de sessão (local, não vai para o git)
 PROXIMA_SESSAO.md
+
+# Banca rodada contra o projeto (análise local)
+BANCA.md

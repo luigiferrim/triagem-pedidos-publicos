@@ -1,0 +1,555 @@
+{
+ "descricao": "Marco 11: a manchete recontada na mesma população, sem chamada à API. Os resultados dos Marcos 8 a 10 ficam como estavam.",
+ "gerado_em": "2026-12-14",
+ "regra": {
+  "limiar": [
+   1,
+   1,
+   0.8035
+  ],
+  "em_palavras": "confiança alta; ou média com o modelo estatístico concordando e segurança >= 0,8035"
+ },
+ "fontes": [
+  "results/predicoes/v1_monitor_2026.jsonl",
+  "results/marco8_resultado.json",
+  "results/marco8_ml_sem_lote.json",
+  "results/marco9_dor.json",
+  "results/dor.json",
+  "data/raw/filtrada_2026 (base com texto da CGU, fora do git)"
+ ],
+ "mesma_populacao_mar_out": {
+  "pedidos": 1200,
+  "cidadao": {
+   "erros": 53,
+   "por_1000": 44.2,
+   "ic95_por_1000": [
+    33.9,
+    57.3
+   ]
+  },
+  "ia_sem_abstencao": {
+   "erros": 64,
+   "por_1000": 53.3,
+   "ic95_por_1000": [
+    42.0,
+    67.5
+   ]
+  },
+  "ia_sozinha_contra_o_cidadao": {
+   "ia_certa_cidadao_errado": 49,
+   "ia_errada_cidadao_certo": 60,
+   "p_binomial_exato": 0.3382,
+   "nota": "Na amostra a IA sozinha erra mais, mas a diferença cabe no acaso. O que se pode afirmar: sozinha, ela não ganha do cidadão. A régua favorece o cidadão: fora dos reencaminhados, o rótulo é a própria escolha dele."
+  },
+  "mesa": {
+   "automaticos": 1026,
+   "fila_humana": 174,
+   "leituras_humanas_por_1000": 145,
+   "erros_automaticos": 19,
+   "erros_do_cidadao_que_a_mesa_conserta": 34,
+   "erros_do_cidadao_que_a_mesa_repete": 2,
+   "erros_que_a_mesa_cria": 17,
+   "erros_do_cidadao_na_fila_humana": 17,
+   "ia_certa_na_fila_humana": 129,
+   "cenarios": {
+    "servidor_acerta_todos": {
+     "erros": 19,
+     "por_1000": 15.8,
+     "ic95_por_1000": [
+      10.2,
+      24.6
+     ]
+    },
+    "servidor_mantem_a_escolha_do_cidadao": {
+     "erros": 36,
+     "por_1000": 30.0,
+     "ic95_por_1000": [
+      21.7,
+      41.3
+     ]
+    },
+    "servidor_aceita_a_sugestao_da_ia": {
+     "erros": 64,
+     "por_1000": 53.3,
+     "ic95_por_1000": [
+      42.0,
+      67.5
+     ]
+    }
+   },
+   "nota_dos_cenarios": "São cenários, não uma faixa. O erro do servidor não foi medido. O total só fica em 30 por 1.000 ou menos se ele errar até o primeiro número abaixo; empata com o cidadão no segundo.",
+   "erros_do_servidor_na_fila": {
+    "para_o_total_ficar_em_ate_30_por_1000": 17,
+    "para_empatar_com_o_cidadao": 34,
+    "para_empatar_com_o_cidadao_fatia_da_fila": 0.1954
+   }
+  },
+  "pares_em_que_mesa_e_cidadao_diferem": {
+   "mesa_certa_cidadao_errado": 34,
+   "mesa_errada_cidadao_certo": 17,
+   "p_binomial_exato": 0.0241,
+   "nota": "Vale só para o cenário em que o servidor mantém a escolha do cidadão. Parte dos erros criados vem do lote do INSS (um solicitante, textos quase iguais): não são independentes, e na amostra o lote está limitado a 5 pedidos. O teste foi escolhido depois de ver os dados."
+  }
+ },
+ "lote_do_inss": {
+  "pedidos": 158,
+  "solicitantes": 1,
+  "por_mes": {
+   "jun": 57,
+   "jul": 98,
+   "ago": 3
+  },
+  "decisao_do_inss": {
+   "acesso_concedido": 156,
+   "outras": 2,
+   "concedido_com_orientacao_de_onde_achar_na_internet": 153
+  },
+  "reencaminhados": 0,
+  "previsao_do_modelo_estatistico_no_lote": {
+   "MGI": 158
+  },
+  "na_amostra": 5,
+  "erros_automaticos_na_amostra": 5,
+  "leitura": "Na manchete, conta como erro: é a leitura conservadora. O INSS respondeu quase todos e não reencaminhou nenhum. A ressalva continua: quase todas as respostas só orientam onde achar a informação na internet, e o destino certo é discutível. O número sem o lote (1,37%) deixa de ser a leitura principal."
+ },
+ "lote_no_peso_do_volume": {
+  "fatia_do_lote_no_volume": 0.0098,
+  "fatia_do_lote_na_amostra": 0.0042,
+  "por_1000": {
+   "cidadao": 43.9,
+   "mesa_servidor_acerta_todos": 21.4,
+   "mesa_servidor_mantem_a_escolha_do_cidadao": 35.5,
+   "ia_sem_abstencao": 58.7
+  },
+  "por_1000_inteiro": {
+   "cidadao": 44,
+   "mesa_servidor_acerta_todos": 21,
+   "mesa_servidor_mantem_a_escolha_do_cidadao": 35,
+   "ia_sem_abstencao": 59
+  },
+  "hipotese": "Cenário pessimista: os pedidos do lote fora da amostra teriam a mesma resposta dos 5 que caíram nela (automáticos e errados). São 5 de 5, não uma medida.",
+  "cenario_oposto_lote_todo_na_fila_humana_por_1000": [
+   11.6,
+   25.7
+  ],
+  "pares_sem_o_lote": {
+   "mesa_certa_cidadao_errado": 34,
+   "mesa_errada_cidadao_certo": 12,
+   "p_binomial_exato": 0.0016,
+   "nota": "amostra sem os 5 pedidos do lote"
+  },
+  "limite": "Corrige só este lote. O teto de 5 pedidos por solicitante por mês deixa outros pedidos repetidos fora da amostra, e eles continuam sem peso."
+ },
+ "outubro_incompleto": {
+  "motivo": "A base com texto só traz pedidos concluídos, e o arquivo vai até 09/11/2026. Outubro tem menos pedidos que os outros meses: os que ainda não tinham resposta ficaram de fora.",
+  "o_que_nao_esta_explicado": "A taxa de reencaminhados cai em setembro e em outubro. O volume menor de outubro não basta para explicar a queda, e setembro tem volume normal. Pode ser mudança real ou marcação tardia do campo. Só um download posterior decide.",
+  "situacoes_na_base_com_texto": {
+   "Concluída": 69642
+  },
+  "ultima_data_de_registro_na_base": "2026-11-09",
+  "volume_por_mes": {
+   "jan": {
+    "pedidos": 1994,
+    "reencaminhados": 111,
+    "pct_reencaminhados": 5.57
+   },
+   "fev": {
+    "pedidos": 1806,
+    "reencaminhados": 109,
+    "pct_reencaminhados": 6.04
+   },
+   "mar": {
+    "pedidos": 2054,
+    "reencaminhados": 118,
+    "pct_reencaminhados": 5.74
+   },
+   "abr": {
+    "pedidos": 2192,
+    "reencaminhados": 98,
+    "pct_reencaminhados": 4.47
+   },
+   "mai": {
+    "pedidos": 1865,
+    "reencaminhados": 111,
+    "pct_reencaminhados": 5.95
+   },
+   "jun": {
+    "pedidos": 1920,
+    "reencaminhados": 95,
+    "pct_reencaminhados": 4.95
+   },
+   "jul": {
+    "pedidos": 2368,
+    "reencaminhados": 94,
+    "pct_reencaminhados": 3.97
+   },
+   "ago": {
+    "pedidos": 2140,
+    "reencaminhados": 127,
+    "pct_reencaminhados": 5.93
+   },
+   "set": {
+    "pedidos": 2196,
+    "reencaminhados": 74,
+    "pct_reencaminhados": 3.37
+   },
+   "out": {
+    "pedidos": 1383,
+    "reencaminhados": 26,
+    "pct_reencaminhados": 1.88
+   },
+   "nov": {
+    "pedidos": 121,
+    "reencaminhados": 2,
+    "pct_reencaminhados": 1.65
+   }
+  },
+  "volume_de_marco_a_agosto": {
+   "pedidos_por_mes_min_max": [
+    1865,
+    2368
+   ],
+   "pct_reencaminhados_min_max": [
+    3.97,
+    5.95
+   ]
+  },
+  "na_amostra_de_outubro": {
+   "pedidos": 150,
+   "reencaminhados": 5
+  },
+  "marco_a_setembro": {
+   "pedidos": 1050,
+   "cidadao_por_1000": 45.7,
+   "mesa_por_1000": [
+    16.2,
+    29.5
+   ],
+   "erro_na_parte_automatica": 0.019,
+   "cobertura": 0.8505
+  },
+  "so_marco_a_agosto": {
+   "pedidos": 900,
+   "cidadao_por_1000": 51.1,
+   "mesa_por_1000": [
+    17.8,
+    32.2
+   ],
+   "ia_sem_abstencao_por_1000": 58.9
+  }
+ },
+ "reponderacao_por_orgao": {
+  "contagem_direta": {
+   "erro": 0.0185,
+   "cobertura": 0.855
+  },
+  "pela_fatia_de_cada_orgao_na_base_com_texto_mar_out_2026": {
+   "erro": 0.0184,
+   "cobertura": 0.8554
+  },
+  "pela_fatia_de_cada_orgao_na_base_completa_de_2025": {
+   "erro": 0.0255,
+   "cobertura": 0.8474
+  },
+  "pela_base_completa_de_2025_sem_os_5_pedidos_do_lote": {
+   "erro": 0.0118,
+   "cobertura": 0.8455
+  },
+  "fatia_do_inss": {
+   "amostra": 0.05,
+   "base_com_texto_mar_out_2026": 0.0501,
+   "base_completa_2025": 0.1406
+  },
+  "nota": "A diferença entre as duas reponderações vem dos 5 erros do lote do INSS: com a fatia que o INSS tinha na base completa de 2025, cada um conta quase três vezes. Sem eles, a reponderação de 2025 fica abaixo da contagem direta."
+ },
+ "regua_de_hoje": {
+  "base_completa_2025_10_orgaos_pct": 6.84,
+  "base_com_texto_2026_10_orgaos_pct": {
+   "jan_ago": 5.28,
+   "mar_set": 4.87,
+   "mar_out": 4.61
+  },
+  "amostra_mar_out_2026_pct": 4.42,
+  "nota": "A manchete antiga comparava a mesa em 2026 com os reencaminhados da base completa de 2025. A comparação certa é com os mesmos pedidos. Em 2026 a taxa é menor que a de 2025."
+ },
+ "ramos_da_regra": {
+  "por_conjunto": [
+   {
+    "conjunto": "dev de 2025 (onde o limiar foi escolhido)",
+    "pedidos": 500,
+    "confianca_alta": {
+     "encaminhados": 398,
+     "erros": 2,
+     "erro": 0.005,
+     "erro_ic95": [
+      0.0014,
+      0.0181
+     ],
+     "fatia_dos_pedidos": 0.796
+    },
+    "media_com_o_estatistico_concordando": {
+     "encaminhados": 37,
+     "erros": 2,
+     "erro": 0.0541,
+     "erro_ic95": [
+      0.015,
+      0.177
+     ],
+     "fatia_dos_pedidos": 0.074
+    }
+   },
+   {
+    "conjunto": "teste de 2025",
+    "pedidos": 500,
+    "confianca_alta": {
+     "encaminhados": 385,
+     "erros": 3,
+     "erro": 0.0078,
+     "erro_ic95": [
+      0.0027,
+      0.0227
+     ],
+     "fatia_dos_pedidos": 0.77
+    },
+    "media_com_o_estatistico_concordando": {
+     "encaminhados": 42,
+     "erros": 1,
+     "erro": 0.0238,
+     "erro_ic95": [
+      0.0042,
+      0.1232
+     ],
+     "fatia_dos_pedidos": 0.084
+    }
+   },
+   {
+    "conjunto": "janeiro de 2026",
+    "pedidos": 500,
+    "confianca_alta": {
+     "encaminhados": 403,
+     "erros": 1,
+     "erro": 0.0025,
+     "erro_ic95": [
+      0.0004,
+      0.0139
+     ],
+     "fatia_dos_pedidos": 0.806
+    },
+    "media_com_o_estatistico_concordando": {
+     "encaminhados": 30,
+     "erros": 2,
+     "erro": 0.0667,
+     "erro_ic95": [
+      0.0185,
+      0.2132
+     ],
+     "fatia_dos_pedidos": 0.06
+    }
+   },
+   {
+    "conjunto": "fevereiro de 2026",
+    "pedidos": 500,
+    "confianca_alta": {
+     "encaminhados": 382,
+     "erros": 3,
+     "erro": 0.0079,
+     "erro_ic95": [
+      0.0027,
+      0.0228
+     ],
+     "fatia_dos_pedidos": 0.764
+    },
+    "media_com_o_estatistico_concordando": {
+     "encaminhados": 46,
+     "erros": 5,
+     "erro": 0.1087,
+     "erro_ic95": [
+      0.0473,
+      0.2304
+     ],
+     "fatia_dos_pedidos": 0.092
+    }
+   },
+   {
+    "conjunto": "março a outubro de 2026",
+    "pedidos": 1200,
+    "confianca_alta": {
+     "encaminhados": 946,
+     "erros": 9,
+     "erro": 0.0095,
+     "erro_ic95": [
+      0.005,
+      0.018
+     ],
+     "fatia_dos_pedidos": 0.7883
+    },
+    "media_com_o_estatistico_concordando": {
+     "encaminhados": 80,
+     "erros": 10,
+     "erro": 0.125,
+     "erro_ic95": [
+      0.0693,
+      0.215
+     ],
+     "fatia_dos_pedidos": 0.0667
+    }
+   }
+  ],
+  "fora_do_dev": {
+   "conjunto": "teste de 2025 + janeiro a outubro de 2026",
+   "pedidos": 2700,
+   "confianca_alta": {
+    "encaminhados": 2116,
+    "erros": 16,
+    "erro": 0.0076,
+    "erro_ic95": [
+     0.0047,
+     0.0122
+    ],
+    "fatia_dos_pedidos": 0.7837
+   },
+   "media_com_o_estatistico_concordando": {
+    "encaminhados": 198,
+    "erros": 18,
+    "erro": 0.0909,
+    "erro_ic95": [
+     0.0583,
+     0.1391
+    ],
+    "fatia_dos_pedidos": 0.0733
+   }
+  },
+  "sao_paulo_teste_de_2025": {
+   "conjunto": "São Paulo, teste de 2025 (regra da v1 federal)",
+   "pedidos": 499,
+   "confianca_alta": {
+    "encaminhados": 346,
+    "erros": 8,
+    "erro": 0.0231,
+    "erro_ic95": [
+     0.0118,
+     0.045
+    ],
+    "fatia_dos_pedidos": 0.6934
+   },
+   "media_com_o_estatistico_concordando": {
+    "encaminhados": 44,
+    "erros": 0,
+    "erro": 0.0,
+    "erro_ic95": [
+     0.0,
+     0.0803
+    ],
+    "fatia_dos_pedidos": 0.0882
+   }
+  },
+  "nota": "Contagem feita depois de ver todos os resultados. Mostra onde a regra falhou; não é uma regra nova. Uma regra só com confiança alta teria de ser registrada antes e medida em pedidos novos.",
+  "so_confianca_alta_fora_do_dev_retrospectivo": {
+   "cobertura": 0.7837,
+   "erro": 0.0076,
+   "erro_ic95": [
+    0.0047,
+    0.0122
+   ]
+  },
+  "media_fora_do_dev_sem_o_lote_do_inss": {
+   "pedidos_do_lote_neste_ramo": 5,
+   "encaminhados": 193,
+   "erros": 13,
+   "erro": 0.0674,
+   "erro_ic95": [
+    0.0398,
+    0.1118
+   ]
+  }
+ },
+ "sao_paulo": {
+  "dor_2024_10_orgaos": {
+   "pedidos": 3951,
+   "encaminhados": 486,
+   "taxa": 0.123,
+   "por_1000": 123
+  },
+  "smsub": {
+   "pedidos": 303,
+   "encaminhados": 126,
+   "taxa": 0.4158
+  },
+  "dor_2024_sem_a_smsub": {
+   "pedidos": 3648,
+   "encaminhados": 360,
+   "taxa": 0.0987,
+   "ic95": [
+    0.0894,
+    0.1088
+   ],
+   "por_1000": 99
+  },
+  "ia_sem_abstencao_teste_2025_erros_por_1000": 114,
+  "nota": "A SMSUB recebe pedidos que passam de uma subprefeitura para a secretaria, e isso conta como encaminhamento. A dor é de 2024 e o teste é de 2025: a comparação com a IA é indicativa, não é a mesma população."
+ },
+ "manchete_antiga": {
+  "hoje_por_1000": 68,
+  "erros_por_1000": 16,
+  "erro_sem_o_lote": 0.0137,
+  "fonte": "results/manchete.json (Marco 10)"
+ },
+ "frase": "Nos mesmos 1.200 pedidos de março a outubro de 2026, 44 de cada 1.000 foram reencaminhados: o cidadão escolheu o órgão errado. A mesa encaminha 855 sozinha e erra em 16. Os outros 145 vão a um servidor, que não foi medido: se ele acertar todos, o total fica em 16; se mantiver a escolha do cidadão, 30; se seguir sempre a IA, 53. Sozinha, a IA errou 53 por 1.000: na amostra, mais que o cidadão, mas a diferença cabe no acaso (p = 0,34).",
+ "resumo": {
+  "cidadao_por_1000": 44,
+  "mesa_por_1000": [
+   16,
+   30
+  ],
+  "leituras_humanas_por_1000": 145,
+  "erros_em_1200": {
+   "cidadao": 53,
+   "ia_sem_abstencao": 64,
+   "mesa_parte_automatica": 19
+  },
+  "na_parte_automatica": {
+   "conserta": 34,
+   "cria": 17
+  },
+  "cenarios_da_mesa_por_1000": {
+   "servidor_acerta_todos": 16,
+   "servidor_mantem_a_escolha_do_cidadao": 30,
+   "servidor_segue_a_ia": 53
+  },
+  "ia_sozinha_contra_o_cidadao_p": 0.3382,
+  "servidor_pode_errar_ate_para_empatar_com_o_cidadao": [
+   34,
+   174
+  ],
+  "com_o_lote_no_peso_do_volume_por_1000": {
+   "cidadao": 44,
+   "mesa": [
+    21,
+    35
+   ]
+  },
+  "so_marco_a_agosto_por_1000": {
+   "cidadao": 51,
+   "mesa": [
+    18,
+    32
+   ]
+  },
+  "erro_por_ramo_sao_paulo": {
+   "confianca_alta": 0.0231,
+   "media_com_o_estatistico_concordando": 0.0
+  },
+  "erro_por_ramo_fora_do_dev": {
+   "confianca_alta": 0.0076,
+   "media_com_o_estatistico_concordando": 0.0909
+  },
+  "outubro": {
+   "pedidos": 1383,
+   "pct_reencaminhados": 1.88
+  },
+  "sao_paulo_dor_por_1000": {
+   "com_a_smsub": 123,
+   "sem_a_smsub": 99
+  }
+ }
+}

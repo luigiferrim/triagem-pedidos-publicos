@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 RUN := PYTHONPATH=src $(PY) -m
 
-.PHONY: all setup dados dor preparar test ref auditoria-pii varredura baselines revisao estimar-custo llm-dev llm-teste abstencao relatorio pii-detector holdout-preparar holdout mesa mesa-publicar mesa-ao-vivo unidades marco7-estimar marco7-piloto marco7-dev marco7-congelar marco7-fev manchete marco8-preparar marco8-avaliar marco9-avaliar
+.PHONY: all setup dados dor preparar test ref auditoria-pii varredura baselines revisao estimar-custo llm-dev llm-teste abstencao relatorio pii-detector holdout-preparar holdout mesa mesa-publicar mesa-ao-vivo unidades marco7-estimar marco7-piloto marco7-dev marco7-congelar marco7-fev manchete marco8-preparar marco8-avaliar marco9-avaliar marco11
 
 all: dados dor preparar baselines llm-dev llm-teste abstencao manchete relatorio mesa test
 
@@ -151,3 +151,8 @@ marco9-avaliar:
 	$(RUN) triagem.marco9 avaliar --conjunto teste
 	$(RUN) triagem.marco9 analisar
 	$(RUN) triagem.marco9 comparar
+
+# Marco 11, sem custo: a manchete recontada na mesma população (results/marco11_manchete.json).
+# Lê as previsões guardadas e a base com texto de 2026 (data/raw/filtrada_2026/).
+marco11:
+	$(RUN) triagem.marco11

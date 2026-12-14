@@ -6,6 +6,19 @@ Dá para encaminhar pedidos de cidadãos ao órgão certo de forma automática e
 
 Para um diretor: [DECISAO.md](DECISAO.md) (uma página). Para quem não é da área técnica: [COMO_FUNCIONA.md](COMO_FUNCIONA.md). Perguntas de avaliador: [PERGUNTAS.md](PERGUNTAS.md). Gráficos: [relatório](https://mesa-triagem.vercel.app/relatorio.html). Diário do trabalho: [PROGRESSO.md](PROGRESSO.md).
 
+> **Aviso (Marco 11, 14/12/2026): a manchete foi recontada.**
+> Rodei uma banca contra o próprio projeto. Ela mostrou que a manchete abaixo ("16 erros por 1.000, contra 68 reencaminhados hoje") compara populações diferentes. Nos mesmos 1.200 pedidos de março a outubro de 2026:
+> - **o cidadão:** 44 de cada 1.000 pedidos foram reencaminhados (53 pedidos), porque ele escolheu o órgão errado;
+> - **a mesa:** encaminha 855 de cada 1.000 sozinha e erra em 16. Os outros 145 vão a um servidor, e o erro dele não foi medido. São três cenários, não uma faixa: o total fica em **16** se o servidor acertar todos, em **30** se ele mantiver o órgão que o cidadão escolheu, e em **53** se ele seguir sempre a IA. A mesa empata com o cidadão se o servidor errar 34 dos 174 pedidos que recebe;
+> - **a IA sozinha, sem a regra de abstenção,** errou 53 de cada 1.000 (64 pedidos). Na amostra é mais que o cidadão, mas a diferença cabe no acaso (p = 0,34). O que dá para afirmar: sozinha, a IA não ganha do cidadão. O valor está na abstenção.
+>
+> Ressalvas que também mudam:
+> - **O lote do INSS conta como erro**, que é a leitura conservadora. Num cenário pessimista, com o peso que o lote tem no volume, a mesa fica em 21 ou 35 por 1.000.
+> - **Setembro e outubro têm menos reencaminhados na base**, e não sei a causa. Outubro também tem menos pedidos, porque a base só traz os concluídos. Só com março a agosto: 51 do cidadão; 18 ou 32 da mesa.
+> - **A regra tem um ramo fraco.** Fora do dev, o ramo "confiança média" errou 9,1%, contra 0,76% do ramo "confiança alta". Em São Paulo foi o contrário: os 8 erros vieram com confiança alta.
+>
+> Números e método: [`results/marco11_manchete.json`](results/marco11_manchete.json) (`python -m triagem.marco11`, sem chamada à API). A manchete antiga e o restante deste README ficam como histórico, até serem reescritos.
+
 **Resumo:**
 - A recomendação é o Claude Sonnet encaminhando sozinho os pedidos claros e passando os incertos para uma pessoa.
 - **De março a outubro de 2026** (1.200 pedidos novos, regra congelada antes; §4c), a mesa encaminhou **85,5% sem pessoa** e errou **1,85%** na parte automática (pode variar de 1,2% a 2,9%): cerca de **16 erros por 1.000 pedidos, contra 68 reencaminhados hoje**.
